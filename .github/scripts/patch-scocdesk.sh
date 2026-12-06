@@ -14,6 +14,9 @@ if not p.exists():
 
 s = p.read_text(encoding="utf-8")
 
+old_prod_srv = '    pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());'
+new_prod_srv = '    pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("desk.scoc.ro".to_owned());'
+
 old_app_name = '    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());'
 new_app_name = '    pub static ref APP_NAME: RwLock<String> = RwLock::new("SCOCdesk".to_owned());'
 
@@ -34,6 +37,10 @@ new_builtin = (
     '    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = '
     'RwLock::new(HashMap::from([("hide-powered-by-me".to_owned(), "Y".to_owned())]));'
 )
+
+if new_prod_srv not in s:
+    assert old_prod_srv in s, f"Could not find {old_prod_srv!r} in {p}"
+    s = s.replace(old_prod_srv, new_prod_srv, 1)
 
 if new_app_name not in s:
     assert old_app_name in s, f"Could not find {old_app_name!r} in {p}"
