@@ -39,6 +39,10 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Patch ScocDesk server config
+        shell: bash
+        run: bash .github/scripts/patch-scocdesk.sh
+
       - name: Install prerequisites
         run: |
           sudo apt-get install ca-certificates -y
