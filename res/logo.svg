@@ -1,13 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>SCOCdesk</title>
   <defs>
-    <linearGradient id="g" x1="8" y1="0" x2="56" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#13161E"/>
+      <stop offset="1" stop-color="#07080B"/>
+    </linearGradient>
+    <linearGradient id="mGrad" x1="10" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0066B1"/>
-      <stop offset="0.55" stop-color="#00A0E9"/>
+      <stop offset="0.52" stop-color="#00A0E9"/>
+      <stop offset="1" stop-color="#E4002B"/>
+    </linearGradient>
+    <linearGradient id="violetRed" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A855F7"/>
       <stop offset="1" stop-color="#E4002B"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#08090B"/>
-  <path d="M15.4 49.6 A23 23 0 1 1 48.6 49.6" fill="none" stroke="url(#g)" stroke-width="8"/>
-  <line x1="32" y1="34" x2="45" y2="21" stroke="#F4F4F2" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="32" cy="34" r="5" fill="#F4F4F2"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="#252A36" stroke-width="1.5"/>
+  <rect x="14" y="2" width="36" height="2.6" rx="1.3" fill="#E4002B"/>
+  <!-- Monitor frame -->
+  <rect x="12" y="11" width="40" height="27" rx="4.2" fill="#10131B" stroke="#F4F5F7" stroke-width="3.2"/>
+  <path d="M26 38 L24.5 45 H37.5 L36 38" fill="none" stroke="#F4F5F7" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="21" y1="45" x2="40" y2="45" stroke="#F4F5F7" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Remote link waves + bold red pointer -->
+  <path d="M18.5 19.5 A7.5 7.5 0 0 1 26 27" fill="none" stroke="#00A0E9" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18.5 23.8 A3.2 3.2 0 0 1 21.7 27" fill="none" stroke="#0066B1" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="30,17 44.5,24.5 37.3,27 34.5,33.8" fill="#E4002B" stroke="#F4F5F7" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Signature SCOC M-stripes -->
+  <g transform="translate(43, 49.5) skewX(-14)">
+    <rect x="0" y="0" width="3.3" height="7" rx="0.8" fill="#0066B1"/>
+    <rect x="4.8" y="0" width="3.3" height="7" rx="0.8" fill="#00A0E9"/>
+    <rect x="9.6" y="0" width="3.3" height="7" rx="0.8" fill="#E4002B"/>
+  </g>
 </svg>
