@@ -162,9 +162,7 @@ pub fn core_main() -> Option<CoreMainAction> {
     {
         _is_quick_support |= !crate::platform::is_installed()
             && args.is_empty()
-            && (is_quick_support_exe(&arg_exe)
-                || config::LocalConfig::get_option("pre-elevate-service") == "Y"
-                || (!click_setup && crate::platform::is_elevated(None).unwrap_or(false)));
+            && !click_setup;
         crate::portable_service::client::set_quick_support(_is_quick_support);
     }
     let mut log_name = "".to_owned();
@@ -907,6 +905,7 @@ fn parse_silent_install_args(args: &[String]) -> (Option<bool>, bool) {
 /// Check if the executable is a Quick Support version.
 /// Note: This function must be kept in sync with `libs/portable/src/main.rs`.
 #[cfg(windows)]
+#[allow(dead_code)]
 #[inline]
 fn is_quick_support_exe(exe: &str) -> bool {
     let exe = exe.to_lowercase();

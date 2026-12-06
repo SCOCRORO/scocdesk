@@ -285,7 +285,7 @@ fn main() -> Result<(), String> {
     }
     let click_setup = args.is_empty() && arg_exe.to_lowercase().ends_with("install.exe");
     #[cfg(windows)]
-    let quick_support = args.is_empty() && win::is_quick_support_exe(&arg_exe);
+    let quick_support = args.is_empty() && !click_setup;
     #[cfg(not(windows))]
     let quick_support = false;
 
@@ -372,6 +372,7 @@ mod win {
 
     /// Check if the executable is a Quick Support version.
     /// Note: This function must be kept in sync with `src/core_main.rs`.
+    #[allow(dead_code)]
     #[inline]
     pub(super) fn is_quick_support_exe(exe: &str) -> bool {
         let exe = exe.to_lowercase();
