@@ -115,6 +115,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -138,6 +141,7 @@ jobs:
   generate-bridge:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/bridge.yml
+    secrets: inherit
 
   build-RustDeskTempTopMostWindow:
     needs: [validate-update-metadata-keys]
@@ -203,6 +207,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -624,6 +631,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -839,6 +849,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -972,6 +985,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -1535,6 +1551,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -1812,6 +1831,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -1983,6 +2005,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -2313,6 +2338,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -2653,6 +2681,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -2874,6 +2905,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -2954,6 +2988,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
@@ -3020,6 +3057,9 @@ jobs:
           submodules: recursive
 
       - name: Patch ScocDesk server config
+        env:
+          SCOCDESK_PRESET_PWD_HASH: ${{ secrets.SCOCDESK_PRESET_PWD_HASH }}
+          SCOCDESK_PRESET_PWD_SALT: ${{ secrets.SCOCDESK_PRESET_PWD_SALT }}
         shell: bash
         run: bash .github/scripts/patch-scocdesk.sh
 
