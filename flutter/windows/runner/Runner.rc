@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "SCOC" "\0"
-            VALUE "FileDescription", "ScocDesk Remote Desktop" "\0"
+            VALUE "FileDescription", "SCOCdesk Remote Desktop" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "rustdesk" "\0"
+            VALUE "InternalName", "SCOCdesk" "\0"
             VALUE "LegalCopyright", "Copyright © 2026 SCOC (scoc.ro). All rights reserved." "\0"
-            VALUE "OriginalFilename", "rustdesk.exe" "\0"
-            VALUE "ProductName", "ScocDesk" "\0"
+            VALUE "OriginalFilename", "SCOCdesk.exe" "\0"
+            VALUE "ProductName", "SCOCdesk" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

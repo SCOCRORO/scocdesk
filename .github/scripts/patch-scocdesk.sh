@@ -14,6 +14,9 @@ if not p.exists():
 
 s = p.read_text(encoding="utf-8")
 
+old_app_name = '    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());'
+new_app_name = '    pub static ref APP_NAME: RwLock<String> = RwLock::new("SCOCdesk".to_owned());'
+
 old_srv = 'pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];'
 new_srv = 'pub const RENDEZVOUS_SERVERS: &[&str] = &["desk.scoc.ro"];'
 
@@ -25,6 +28,16 @@ new_default = (
     '    pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = '
     'RwLock::new(HashMap::from([("api-server".to_owned(), "https://desk.scoc.ro".to_owned())]));'
 )
+
+old_builtin = '    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();'
+new_builtin = (
+    '    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = '
+    'RwLock::new(HashMap::from([("hide-powered-by-me".to_owned(), "Y".to_owned())]));'
+)
+
+if new_app_name not in s:
+    assert old_app_name in s, f"Could not find {old_app_name!r} in {p}"
+    s = s.replace(old_app_name, new_app_name, 1)
 
 if new_srv not in s:
     assert old_srv in s, f"Could not find {old_srv!r} in {p}"
@@ -38,6 +51,10 @@ if new_default not in s:
     assert old_default in s, f"Could not find {old_default!r} in {p}"
     s = s.replace(old_default, new_default, 1)
 
+if new_builtin not in s:
+    assert old_builtin in s, f"Could not find {old_builtin!r} in {p}"
+    s = s.replace(old_builtin, new_builtin, 1)
+
 pwd_hash = os.environ.get("SCOCDESK_PRESET_PWD_HASH", "").strip()
 pwd_salt = os.environ.get("SCOCDESK_PRESET_PWD_SALT", "").strip()
 if pwd_hash and pwd_salt:
@@ -48,11 +65,14 @@ if pwd_hash and pwd_salt:
         f'        ("salt".to_owned(), {json.dumps(pwd_salt)}.to_owned()),\n'
         '    ]));'
     )
-    if '("password".to_owned(),' not in s:
-        assert old_hard in s, f"Could not find {old_hard!r} in {p}"
+    if old_hard in s:
         s = s.replace(old_hard, new_hard, 1)
+    else:
+        assert "HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new" in s, (
+            f"Could not find {old_hard!r} in {p}"
+        )
     print("Injected preset password hash into HARD_SETTINGS.")
 
 p.write_text(s, encoding="utf-8")
-print("Patched libs/hbb_common/src/config.rs for desk.scoc.ro + api-server")
+print("Patched libs/hbb_common/src/config.rs for SCOCdesk + desk.scoc.ro + api-server")
 PYEOF
