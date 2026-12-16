@@ -6,7 +6,7 @@ on:
       upload-tag:
         description: "Release tag name"
         required: true
-        default: "v1.5.3-scocdesk"
+        default: "v1.5.5-scocdesk"
         type: string
 
 permissions:
@@ -18,4 +18,4 @@ jobs:
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: ${{ inputs.upload-tag || 'v1.5.3-scocdesk' }}
+      upload-tag: ${{ inputs.upload-tag || 'v1.5.5-scocdesk' }}
