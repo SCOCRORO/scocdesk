@@ -3425,13 +3425,19 @@ jobs:
         run: |
           set -euo pipefail
           id=$(gh api "repos/$REPO/releases/tags/$TAG_NAME" --jq .id)
-          gh api --paginate "repos/$REPO/releases/$id/assets" --jq '.[] | "\(.id) \(.name)"' |
-          while read -r asset name; do
+          assets=$(gh api --paginate "repos/$REPO/releases/$id/assets" --jq '.[] | "\(.id) \(.name)"')
+          echo "$assets" | while read -r asset name; do
             case "$name" in
               rustdesk-*) new="SCOCdesk-${name#rustdesk-}" ;;
               rustdesk.sbom.json) new="SCOCdesk.sbom.json" ;;
               *) continue ;;
             esac
+            # O rulare anterioară poate să fi lăsat deja un fișier cu numele nou: îl înlocuim.
+            existing=$(echo "$assets" | awk -v n="$new" '$2 == n { print $1 }')
+            if [ -n "$existing" ]; then
+              echo "replace existing $new"
+              gh api -X DELETE "repos/$REPO/releases/assets/$existing"
+            fi
             echo "$name -> $new"
             gh api -X PATCH "repos/$REPO/releases/assets/$asset" -f name="$new" >/dev/null
           done
